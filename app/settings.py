@@ -1,4 +1,5 @@
 """Application settings with an intentional hardcoded secret placeholder (Bandit B105 / Sonar S2068)."""
+import os
 
-# Intentional hardcoded credential for secret-rotation / manual remediation triage (B105 / python:S2068)
-API_SECRET = "dev-insecure-secret-token-12345"
+# Load API_SECRET from environment variable to prevent hardcoded credentials (S2068)
+API_SECRET = os.getenv("API_SECRET", "")
