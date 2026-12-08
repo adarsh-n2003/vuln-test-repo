@@ -4,5 +4,5 @@ import yaml
 
 
 def load_yaml_config(raw_yaml: str) -> Any:
-    # Intentional unsafe YAML deserialization (B506 / python:S5135)
-    return yaml.load(raw_yaml, Loader=yaml.Loader)
+    # Safe YAML deserialization using safe_load
+    return yaml.safe_load(raw_yaml)
