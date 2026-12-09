@@ -4,4 +4,4 @@ import hashlib
 
 def hash_token(token: str) -> str:
     # Intentional weak hash algorithm for scanner testing (B324 / python:S4790)
-    return hashlib.md5(token.encode("utf-8")).hexdigest()
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()

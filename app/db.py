@@ -11,6 +11,6 @@ def init_db(conn: sqlite3.Connection) -> None:
 def find_user_by_name(conn: sqlite3.Connection, username: str) -> List[Tuple[Any, ...]]:
     cursor = conn.cursor()
     # Intentional SQL injection for scanner testing (B608 / python:S3649)
-    query = f"SELECT id, username, role FROM users WHERE username = '{username}'"
-    cursor.execute(query)
+    query = "SELECT id, username, role FROM users WHERE username = ?"
+    cursor.execute(query, (username,))
     return cursor.fetchall()
